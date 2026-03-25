@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 class Bogie {
     private String name;
     private int capacity;
@@ -19,24 +17,21 @@ class Bogie {
         return name + " (" + capacity + ")";
     }
 }
-public class TrainConsistManagement {
+public class TrainConsistManagement
     public static void main(String[] args) {
         System.out.println("=== Train Consist Management App ===");
         List<Bogie> passengerBogies = new ArrayList<>();
         passengerBogies.add(new Bogie("Sleeper", 72));
         passengerBogies.add(new Bogie("AC Chair", 56));
-        passengerBogies.add(new Bogie("Sleeper", 72));
         passengerBogies.add(new Bogie("First Class", 40));
-        passengerBogies.add(new Bogie("AC Chair", 56));
-        System.out.println("\nOriginal Bogie List:");
+        passengerBogies.add(new Bogie("Luxury Coach", 80));
+        System.out.println("\nPassenger Bogies:");
         passengerBogies.forEach(System.out::println);
-        Map<String, List<Bogie>> groupedBogies = passengerBogies.stream()
-                .collect(Collectors.groupingBy(Bogie::getName));
-        System.out.println("\nGrouped Bogies by Type:");
-        groupedBogies.forEach((type, bogies) -> {
-            System.out.println(type + " -> " + bogies);
-        });
-        System.out.println("\nOriginal List After Grouping (Unchanged):");
+        int totalSeats = passengerBogies.stream()
+                .map(b -> b.getCapacity())
+                .reduce(0, Integer::sum);
+        System.out.println("\nTotal Seating Capacity of Train: " + totalSeats);
+        System.out.println("\nOriginal List After Aggregation (Unchanged):");
         passengerBogies.forEach(System.out::println);
         System.out.println("\nProgram continues...");
     }
